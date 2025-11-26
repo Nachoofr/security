@@ -1,6 +1,5 @@
 package com.intern.springsecurity.model;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -8,16 +7,15 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.Collections;
-import java.util.List;
 
 @Data
 // represents the current user who is trying to access the application
 public class UserPrinciple implements UserDetails {
 
-    private User user;
+    private Users users;
 
-    public UserPrinciple(User user) {
-        this.user = user;
+    public UserPrinciple(Users user) {
+        this.users = user;
     }
 
     @Override
@@ -27,12 +25,12 @@ public class UserPrinciple implements UserDetails {
 
     @Override
     public String getPassword() {
-        return user.getPassword();
+        return users.getPassword();
     }
 
     @Override
     public String getUsername() {
-        return user.getName();
+        return users.getName();
     }
 
     @Override

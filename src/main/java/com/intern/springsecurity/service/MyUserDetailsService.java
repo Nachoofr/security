@@ -1,9 +1,8 @@
 package com.intern.springsecurity.service;
 
-import com.intern.springsecurity.model.User;
+import com.intern.springsecurity.model.Users;
 import com.intern.springsecurity.model.UserPrinciple;
 import com.intern.springsecurity.repo.UserRepo;
-import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -17,7 +16,7 @@ public class MyUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String name) throws UsernameNotFoundException {
-        User user = userRepo.findByName(name);
+        Users user = userRepo.findByName(name);
 
         if (user == null) {
             System.out.println("user not found");

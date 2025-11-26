@@ -1,11 +1,11 @@
 package com.intern.springsecurity.repo;
 
-import com.intern.springsecurity.model.User;
+import com.intern.springsecurity.model.Users;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface UserRepo extends JpaRepository<User, Integer> {
+public interface UserRepo extends JpaRepository<Users, Integer> {
 
-    User findByName(String name);
+    Users findByName(String name);
 }
